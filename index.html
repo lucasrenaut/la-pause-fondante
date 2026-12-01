@@ -126,12 +126,11 @@
             border-color: #fde68a !important;
         }
 
-        /* Tous les blocs blancs, cartes d'articles, Concours de Noël et Box Mystère en DORÉ */
+        /* Tous les blocs blancs, cartes d'articles et Box Mystère en DORÉ */
         body.theme-noel .bg-white,
         body.theme-noel #section-contact,
-        body.theme-noel #concours-noel-banner,
         body.theme-noel #view-fondants > div:nth-child(2),
-        body.theme-noel #view-home > div:nth-child(2),
+        body.theme-noel #view-home > div:nth-child(1),
         body.theme-noel #view-home .grid > div.group,
         body.theme-noel #parfums-grid > div,
         body.theme-noel #tablettes-grid > div,
@@ -203,12 +202,12 @@
         }
 
         /* Champs de saisie (recherche, contact) lisibles */
-        body.theme-noel main input,
-        body.theme-noel #section-contact input,
-        body.theme-noel #section-contact textarea {
+        body.theme-noel input,
+        body.theme-noel textarea {
             background-color: #ffffff !important;
             color: #111827 !important;
             border: 2px solid #fde68a !important;
+        }
         }
 
         /* Toute l'écriture du site, des articles et liens ("Explorer ->") en BLANC */
@@ -230,11 +229,6 @@
         body.theme-noel #section-contact label,
         body.theme-noel #section-contact a {
             color: #ffffff !important;
-        }
-
-        /* Phrase "Calendrier de l'Avent de La Pause Fondante" */
-        body.theme-noel #concours-noel-banner h1 span {
-            color: #F00505 !important;
         }
 
         /* Tous les prix (lots, tablettes, plateaux, créations, box mystère, suivi) en noir */
@@ -263,7 +257,6 @@
         body.theme-noel .bg-sauge-700,
         body.theme-noel .bg-sauge-800,
         body.theme-noel .bg-ocre-600,
-        body.theme-noel #concours-noel-banner button,
         body.theme-noel #view-fondants > div:nth-child(2) button,
         body.theme-noel #tablettes-grid button,
         body.theme-noel #plateaux-grid button,
@@ -277,7 +270,6 @@
         body.theme-noel .bg-sauge-700:hover,
         body.theme-noel .bg-sauge-800:hover,
         body.theme-noel .bg-ocre-600:hover,
-        body.theme-noel #concours-noel-banner button:hover,
         body.theme-noel #view-fondants > div:nth-child(2) button:hover,
         body.theme-noel #tablettes-grid button:hover,
         body.theme-noel #plateaux-grid button:hover,
@@ -286,6 +278,7 @@
             border-color: #ffffff !important;
         }
         /* Boutons désactivés (Rupture de stock) en mode Noël */
+        body.theme-noel #btn-ajouter-mystere:disabled,
         body.theme-noel #parfums-grid button:disabled,
         body.theme-noel #tablettes-grid button:disabled,
         body.theme-noel #plateaux-grid button:disabled,
@@ -445,55 +438,14 @@
 
         <!-- ACCUEIL -->
         <section id="view-home" class="space-y-12 animate-fade-in">
-            <!-- BANNIÈRE GRAND CONCOURS DE NOËL (Avec image de fond configurable) -->
-            <div id="concours-noel-banner" class="relative bg-gradient-to-br from-[#2c1810] via-[#4a2518] to-[#2c1810] text-white rounded-3xl p-6 sm:p-10 md:p-12 border-2 border-[#d4af37] shadow-2xl overflow-hidden bg-cover bg-center">
-                <!-- Voile sombre si une image de fond est définie pour garder le texte lisible -->
-                <div id="concours-noel-overlay" class="hidden absolute inset-0 bg-black/55 backdrop-blur-[2px] pointer-events-none"></div>
-                <div class="absolute -right-10 -bottom-10 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-[#d4af37] text-white text-xs font-bold rounded-full uppercase tracking-widest shadow-md">
-                           JEU concours !
-                        </span>
-                        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-[#fcf8f2]">
-                            Grand Jeu de Noël <span class="block text-[#d4af37] text-2xl sm:text-3xl mt-1 font-normal">Calendrier de l'Avent de La Pause Fondante </span>
-                        </h1>
-                        <p class="text-sm sm:text-base text-creme-100 opacity-90 leading-relaxed">
-                            De nombreuses surprises vous attendent dans ce magnifique calendrier ! Participez dès maintenant pour tenter votre chance avant le grand tirage au sort.
-                        </p>
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 max-w-lg mx-auto lg:mx-0 space-y-3 text-left">
-                            <div class="flex items-start gap-3">
-                                <span class="text-xl">🎁</span>
-                                <span class="text-xs sm:text-sm text-white">Passez une commande d'un minimum de <strong>15 €</strong> pendant tout le mois de novembre et tentez votre chance !</span>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <span class="text-xl">📅</span>
-                                <span class="text-xs sm:text-sm text-white">Tirage au sort : <strong>Lundi 30 Novembre</strong> !</span>
-                            </div>
-                        </div>
-                        <div class="pt-2 flex flex-wrap gap-4 justify-center lg:justify-start">
-                            <button onclick="naviguerVers('fondants')" class="px-8 py-4 bg-[#d4af37] hover:bg-[#bfa130] text-white font-bold rounded-2xl shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center gap-2 text-sm uppercase tracking-wider">
-                                Découvrir notre boutique ! <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative group">
-                            <div class="absolute -inset-1 bg-gradient-to-r from-[#d4af37] to-amber-600 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-300"></div>
-                            <img src="jeu_noel_lpf.png" alt="Grand Jeu de Noël" class="relative w-full max-w-sm rounded-2xl object-cover border-2 border-[#d4af37]/60 shadow-2xl" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=500';">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="bg-gradient-to-br from-sauge-100 via-creme-100 to-ocre-50 rounded-3xl p-8 sm:p-12 border border-sauge-200 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div class="max-w-2xl space-y-6">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1 bg-white/95 border border-sauge-200 rounded-full text-xs font-bold text-sauge-700 uppercase tracking-widest shadow-sm">
                         <i data-lucide="truck" class="w-3.5 h-3.5 text-sauge-600"></i> Confection artisanale & Port offert dès 70 €
                     </span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-creme-900 leading-tight">
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-creme-900 leading-tight">
                         La pause Fondante : Confection artisanale.
-                    </h2>
+                    </h1>
                     <p class="text-creme-800 text-sm sm:text-base leading-relaxed">
                         Créez votre lot sur-mesure parmi nos fragrances, découvrez nos tablettes fondantes, nos coffrets plateaux ou nos créations exclusives.
                     </p>
@@ -562,10 +514,13 @@
                     <p class="text-xs sm:text-sm text-sauge-100 max-w-xl leading-relaxed">
                         Un assortiment exclusif de 20 fondants choisis parmi nos senteurs. Le contenu reste entièrement secret jusqu'à l'ouverture de votre colis !
                     </p>
-                    <div class="pt-2">
-                        <span class="font-serif text-3xl font-bold text-ocre-100 mr-4">8,00 €</span>
-                        <button onclick="ajouterLotMystereAuPanier()" class="mt-2 sm:mt-0 px-6 py-3 bg-white text-sauge-800 font-bold rounded-2xl text-xs uppercase tracking-wider hover:bg-creme-50 transition-all shadow-md inline-flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-ocre-600"></i> Ajouter le Lot Mystère
+                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-4">
+                        <div>
+                            <span class="font-serif text-3xl font-bold text-ocre-100">8,00 €</span>
+                            <span id="mystere-stock-label" class="text-xs block opacity-90 font-semibold mt-0.5"></span>
+                        </div>
+                        <button id="btn-ajouter-mystere" onclick="ajouterLotMystereAuPanier()" class="mt-2 sm:mt-0 px-6 py-3 bg-white text-sauge-800 font-bold rounded-2xl text-xs uppercase tracking-wider hover:bg-creme-50 transition-all shadow-md inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-ocre-600"></i> <span>Ajouter le Lot Mystère</span>
                         </button>
                     </div>
                 </div>
@@ -1143,7 +1098,7 @@
             <div class="text-center space-y-2"><h3 id="auth-modal-title" class="font-serif text-2xl font-bold text-creme-900">Connexion Compte</h3></div>
             <form id="auth-form" onsubmit="soumettreAuthSupabase(event)" class="space-y-4">
                 <div class="space-y-1"><label class="text-xs font-bold text-creme-800 uppercase tracking-wider">Adresse Email</label><input type="email" id="auth-email" required placeholder="votre.email@exemple.com" class="w-full px-4 py-3 bg-creme-50 border border-creme-200 rounded-xl text-xs focus:outline-none focus:border-sauge-500"></div>
-                <div class="space-y-1"><label class="text-xs font-bold text-creme-800 uppercase tracking-wider">Mot de passe</label><input type="password" id="auth-password" required placeholder="••••••••" class="w-full px-4 py-3 bg-creme-50 border border-creme-200 rounded-xl text-xs focus:outline-none focus:border-sauge-500"></div>
+                <div class="space-y-1"><label class="font-bold text-creme-800 uppercase tracking-wider">Nouveau mot de passe</label><input type="password" id="new-password-input" required minlength="6" placeholder="••••••••" class="w-full px-4 py-3 bg-creme-50 border border-creme-200 rounded-xl text-gray-900 focus:outline-none focus:border-sauge-500"></div>
                 <button type="submit" id="auth-submit-btn" class="w-full py-3.5 bg-sauge-600 hover:bg-sauge-700 text-white font-bold rounded-2xl shadow-md transition-all text-xs uppercase tracking-wider">Se connecter</button>
             </form>
             <div class="text-center pt-2 border-t border-creme-100"><button type="button" onclick="basculerModeAuth()" id="auth-switch-btn" class="text-xs text-sauge-700 hover:underline font-semibold">Créer un compte</button></div>
@@ -1409,6 +1364,7 @@
 
             nomBoutique: "La pause Fondante",
             seuilFraisDePortGratuit: 70.00,
+            stockMystere: 10,
             lots: [
                 { id: 'unite', nom: "À l'unité", description: "0,50 € / pièce", capacity: null, prix: null },
                 { id: 'lot12', nom: "Lot de 12", description: "Format Découverte", capacity: 12, prix: 5.00 },
@@ -2770,6 +2726,13 @@
     CONFIG.creations.forEach(c => {
         if (map[c.id] !== undefined) c.stock = map[c.id];
     });
+    
+    CONFIG.creations.forEach(c => {
+        if (map[c.id] !== undefined) c.stock = map[c.id];
+    });
+    if (map['lot-mystere'] !== undefined) CONFIG.stockMystere = map['lot-mystere'];
+
+    updateCartUI();
 
     renderParfumsGrid();
     renderTablettesGrid();
@@ -3770,6 +3733,21 @@ window.ajouterLotAuPanier = function() {
             renderPlateauxGrid();
             renderCreationsGrid();
             updateTablettesProgressBar();
+
+            const stockMystereLabel = document.getElementById('mystere-stock-label');
+            const btnMystere = document.getElementById('btn-ajouter-mystere');
+            if (stockMystereLabel && btnMystere) {
+                const stockMaxMystere = typeof CONFIG.stockMystere === 'number' ? CONFIG.stockMystere : Infinity;
+                const mystereRupture = stockMaxMystere <= 0;
+                const mysterePanier = cart.find(item => item.type === 'mystere');
+                const qteMysterePanier = mysterePanier ? mysterePanier.quantity : 0;
+
+                stockMystereLabel.textContent = texteStock(stockMaxMystere, 3);
+                btnMystere.disabled = mystereRupture || qteMysterePanier >= stockMaxMystere;
+                btnMystere.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-ocre-600"></i> ${mystereRupture ? 'Rupture de stock' : 'Ajouter le Lot Mystère'}`;
+            }
+
+            if (window.lucide) window.lucide.createIcons();
             if (window.lucide) window.lucide.createIcons();
         }
 
